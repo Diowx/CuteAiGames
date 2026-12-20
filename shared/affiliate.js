@@ -10,8 +10,7 @@ window.CuteAffiliate = (function () {
         badge: "🛍️ พิกัดคนรักสัตว์",
         title: "กระเป๋าเป้สะพายหลังแมวขนาดใหญ่ (15 กก.)",
         subtitle: "2-in-1 ขยายพื้นที่ได้ พับเก็บง่าย พาน้องเที่ยวสบาย 🐱",
-        price: "฿459 - ฿699",
-        originalPrice: "฿799",
+        teaser: "🔥 เช็กราคาโปรวันนี้",
         discount: "-29%",
         rating: "⭐ 4.9 • ขายแล้ว 7k+",
         image: "assets/shop/cat-backpack.jpg",
@@ -23,6 +22,13 @@ window.CuteAffiliate = (function () {
 
   function renderCardHtml(item, assetPrefix) {
     const imgSrc = `${assetPrefix || ""}${item.image}`;
+    const leftMeta = item.price
+      ? `<div class="aff-price-wrap">
+          <span class="aff-price">${item.price}</span>
+          ${item.originalPrice ? `<span class="aff-orig">${item.originalPrice}</span>` : ""}
+        </div>`
+      : `<span class="aff-teaser">${item.teaser || "✨ กดดูรายละเอียด & โปรวันนี้"}</span>`;
+
     return `
       <a
         class="aff-card"
@@ -44,10 +50,7 @@ window.CuteAffiliate = (function () {
           <h3 class="aff-title">${item.title}</h3>
           ${item.subtitle ? `<p class="aff-sub">${item.subtitle}</p>` : ""}
           <div class="aff-bottom-row">
-            <div class="aff-price-wrap">
-              <span class="aff-price">${item.price || ""}</span>
-              ${item.originalPrice ? `<span class="aff-orig">${item.originalPrice}</span>` : ""}
-            </div>
+            ${leftMeta}
             <span class="aff-cta">${item.cta || "ดูใน Shopee ➜"}</span>
           </div>
         </div>
@@ -62,10 +65,18 @@ window.CuteAffiliate = (function () {
     const opts = options || {};
     const assetPrefix = opts.assetPrefix || "";
     const placement = opts.placement || "unknown";
-    const limit = opts.limit || CONFIG.items.length;
     const heading = opts.heading || "🛍️ มุมพิกัดของน่ารักคัดมาแล้ว";
 
-    const list = CONFIG.items.slice(0, limit);
+    let list = CONFIG.items;
+    if (Array.isArray(opts.itemIds) && opts.itemIds.length) {
+      list = opts.itemIds
+        .map((id) => CONFIG.items.find((it) => it.id === id))
+        .filter(Boolean);
+    }
+    if (opts.limit) {
+      list = list.slice(0, opts.limit);
+    }
+    if (!list.length) return;
     el.innerHTML = `
       <div class="aff-section">
         <div class="aff-section-head">
