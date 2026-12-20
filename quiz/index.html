@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Quiz สัตว์โลกใจฟู — Cute Ai Story</title>
+    <meta
+      name="description"
+      content="เล่นฟรี! ทายนิสัยว่าคุณคือสัตว์โลกตัวไหนใน Cute Ai Story และทดสอบเกร็ดความรู้สัตว์โลกใจฟู พร้อมเซฟการ์ดน่ารักไปอวดเพื่อน!"
+    />
+    <meta name="theme-color" content="#fff8ee" />
+    <link rel="icon" type="image/png" href="../assets/logo.png" />
+    <link rel="apple-touch-icon" href="../assets/logo.png" />
+
+    <!-- Open Graph / Facebook Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="th_TH" />
+    <meta property="og:site_name" content="Cute Ai Story" />
+    <meta property="og:title" content="Quiz สัตว์โลกใจฟู — คุณคือสัตว์โลกน่ารักตัวไหน? 🐾" />
+    <meta
+      property="og:description"
+      content="เล่นฟรี! ทายนิสัยสัตว์โลกประจำตัว & ทดสอบเกร็ดความรู้ Did You Know พร้อมเซฟการ์ดผลลัพธ์สุดคิวท์ไปอวดเพื่อนในคอมเมนต์!"
+    />
+    <meta property="og:url" content="https://diowx.github.io/CuteAiGames/quiz/" />
+    <meta property="og:image" content="https://diowx.github.io/CuteAiGames/assets/og-quiz.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / LINE Preview -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quiz สัตว์โลกใจฟู — Cute Ai Story 🐾" />
+    <meta
+      name="twitter:description"
+      content="เล่นฟรี! ทายนิสัยสัตว์โลกประจำตัว & ทดสอบเกร็ดความรู้ Did You Know พร้อมการ์ดผลลัพธ์สุดคิวท์!"
+    />
+    <meta name="twitter:image" content="https://diowx.github.io/CuteAiGames/assets/og-quiz.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Mali:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-dots"></div>
+    <canvas id="confettiCanvas"></canvas>
+
+    <main class="app-shell">
+      <!-- Top Header -->
+      <header class="top-bar">
+        <a href="../" class="brand-pill" aria-label="กลับหน้าศูนย์รวมมินิเกม Cute Ai Story">
+          <img src="../assets/logo.png" alt="Cute Ai Story Logo" />
+          <span>Cute Ai Story</span>
+          <span class="brand-sub-tag">← รวมเกม</span>
+        </a>
+
+        <div class="top-actions">
+          <button id="btnBackHome" type="button" class="icon-btn" title="กลับหน้าเลือกโหมด Quiz" style="visibility: hidden">
+            ↩️
+          </button>
+          <button id="btnSoundToggle" type="button" class="icon-btn" title="เปิด/ปิดเสียง">🔊</button>
+        </div>
+      </header>
+
+      <!-- SCREEN 1: QUIZ MODE PICKER -->
+      <section id="screenHome" class="screen active">
+        <div class="hero-card">
+          <img class="hero-logo" src="../assets/logo.png" alt="Cute Ai Story" />
+          <div class="hero-kicker">🐾 เกมที่ 1 • Cute Ai Story</div>
+          <h1 class="hero-title">Quiz สัตว์โลกใจฟู 🐾</h1>
+          <p class="hero-sub">
+            เลือกโหมดที่ชอบได้เลย! เล่นจบรับ
+            <strong style="white-space: nowrap">การ์ดผลลัพธ์สุดคิวท์</strong>
+            เซฟอวดเพื่อนในคอมเมนต์ได้เลย
+          </p>
+          <div id="charStrip" class="char-strip" aria-label="ตัวละครจาก Cute Ai Story"></div>
+        </div>
+
+        <div class="mode-list">
+          <button id="btnStartModeA" type="button" class="mode-card mode-a">
+            <div class="mode-icon">🐾</div>
+            <div class="mode-body">
+              <span class="mode-tag">โหมด A • ทายนิสัย (8 ข้อ)</span>
+              <h2 class="mode-title">คุณคือสัตว์โลกน่ารักตัวไหน?</h2>
+              <p class="mode-desc">ค้นหาสัตว์โลกประจำตัว คู่ซี้ใจฟู และรับการ์ดสะสม Pixar 3D ไปอวดเพื่อน!</p>
+            </div>
+            <div class="mode-arrow">➜</div>
+          </button>
+
+          <button id="btnStartModeB" type="button" class="mode-card mode-b">
+            <div class="mode-icon">🧠</div>
+            <div class="mode-body">
+              <span class="mode-tag">โหมด B • เกร็ดความรู้ (10 ข้อ)</span>
+              <h2 class="mode-title">รู้จักสัตว์โลกน่ารักดีแค่ไหน?</h2>
+              <p class="mode-desc">ทายเกร็ด Did You Know สุดน่ารัก พร้อมเฉลยทุกข้อและรับยศประดับการ์ดคะแนน!</p>
+            </div>
+            <div class="mode-arrow">➜</div>
+          </button>
+        </div>
+
+        <footer class="home-footer">
+          สร้างด้วยความอบอุ่นสำหรับแฟนเพจ
+          <a
+            class="footer-link"
+            href="https://www.facebook.com/CuteAiStory/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cute Ai Story
+          </a>
+          💛
+        </footer>
+      </section>
+
+      <!-- SCREEN 2: QUIZ PLAY -->
+      <section id="screenQuiz" class="screen">
+        <div class="quiz-progress-wrap">
+          <div class="quiz-meta">
+            <span id="quizModeLabel">ข้อ 1 / 8</span>
+            <span id="quizScorePill" class="quiz-score-pill" style="display: none">⭐ 0 คะแนน</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div id="qEmojiBadge" class="q-emoji-badge">🐾</div>
+          <h2 id="qText" class="q-text">คำถาม...</h2>
+          <div id="optionsList" class="options-list"></div>
+
+          <!-- Mode B instant Did You Know explanation -->
+          <div id="explainBox" class="explain-box">
+            <div id="explainTitle" class="explain-title"></div>
+            <p id="explainText" class="explain-text"></p>
+            <button id="btnNextTrivia" type="button" class="btn btn-secondary">ข้อต่อไป ➜</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: RESULT CARD -->
+      <section id="screenResult" class="screen">
+        <div class="result-card">
+          <div id="resultKicker" class="result-kicker">✨ ผลลัพธ์ของคุณ</div>
+
+          <div class="result-portrait-wrap">
+            <img id="resultPortrait" src="" alt="Character Result" />
+            <div id="resultScoreBadge" class="result-score-badge" style="display: none">10 / 10</div>
+          </div>
+
+          <h2 id="resultName" class="result-name"></h2>
+          <div id="resultBadge" class="result-badge"></div>
+          <div id="traitsWrap" class="traits-wrap"></div>
+          <p id="resultDesc" class="result-desc"></p>
+          <div id="factCard" class="fact-card"></div>
+          <div id="matchPill" class="match-pill"></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btnSaveCard" type="button" class="btn btn-primary">📸 บันทึกรูปการ์ดผลลัพธ์ (PNG)</button>
+          <button id="btnCopyComment" type="button" class="btn btn-secondary">📋 คัดลอกผลไปแปะอวดในคอมเมนต์</button>
+          <p class="comment-nudge">
+            💡 เอาการ์ดนี้ไปแปะอวดในคอมเมนต์เพจ
+            <a
+              class="footer-link"
+              href="https://www.facebook.com/CuteAiStory/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Cute Ai Story
+            </a>
+            กันได้เลย!
+          </p>
+          <div class="btn-row">
+            <button id="btnReplay" type="button" class="btn btn-soft">🔄 เล่นอีกครั้ง</button>
+            <button id="btnSwitchMode" type="button" class="btn btn-soft">🧠 สลับอีกโหมด</button>
+          </div>
+          <a href="../" class="btn btn-soft">🎮 กลับศูนย์รวมมินิเกม Cute Ai Story</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Card Save Preview Modal (Safe for Facebook & LINE In-App Browser) -->
+    <div id="cardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="การ์ดผลลัพธ์ของคุณ">
+      <div class="modal-box">
+        <h3 class="modal-title">🎉 การ์ดผลลัพธ์ของคุณพร้อมแล้ว!</h3>
+        <p class="modal-tip">
+          บนมือถือ (หรือเปิดผ่านแอป Facebook) แค่ <strong>แตะค้างที่รูปด้านล่าง</strong> แล้วเลือก <strong>บันทึกรูปภาพ</strong> เพื่อนำไปแปะในคอมเมนต์ได้เลยครับ!
+        </p>
+        <img id="modalPreviewImg" class="modal-preview-img" src="" alt="การ์ดผลลัพธ์ Cute Ai Story" />
+        <button id="btnCloseModal" type="button" class="btn btn-soft">ปิดหน้าต่างนี้</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="../shared/sound.js"></script>
+    <script src="data.js"></script>
+    <script src="card.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

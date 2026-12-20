@@ -118,7 +118,7 @@ window.CuteCardGenerator = (function () {
 
     // 3. Top Header (Logo + Quiz Pill)
     const [logoImg, charImg] = await Promise.all([
-      loadImage("assets/logo.png"),
+      loadImage("../assets/logo.png"),
       loadImage(payload.image),
     ]);
 

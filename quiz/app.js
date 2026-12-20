@@ -385,10 +385,7 @@
 
   // Wire up events
   function bindEvents() {
-    $("btnBrandHome").addEventListener("click", () => {
-      SOUND.playTap();
-      showScreen("home");
-    });
+    $("btnSoundToggle").textContent = SOUND.muted ? "🔇" : "🔊";
 
     $("btnBackHome").addEventListener("click", () => {
       SOUND.playTap();
@@ -435,5 +432,11 @@
 
   initHomeStrip();
   bindEvents();
-  showScreen("home");
+
+  const urlMode = new URLSearchParams(window.location.search).get("mode");
+  if (urlMode === "personality" || urlMode === "trivia") {
+    startQuiz(urlMode);
+  } else {
+    showScreen("home");
+  }
 })();

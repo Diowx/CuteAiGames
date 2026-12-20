@@ -1,9 +1,13 @@
-// Cute Ai Story — Cozy Web Audio API SFX Engine (Zero External Dependencies)
+// Cute Ai Story — Shared Cozy Web Audio API SFX Engine (Zero External Dependencies)
 
 class CuteSoundEngine {
   constructor() {
     this.ctx = null;
-    this.muted = false;
+    try {
+      this.muted = localStorage.getItem("cuteai_muted") === "1";
+    } catch (_) {
+      this.muted = false;
+    }
   }
 
   _ensureCtx() {
@@ -21,6 +25,9 @@ class CuteSoundEngine {
 
   toggleMute() {
     this.muted = !this.muted;
+    try {
+      localStorage.setItem("cuteai_muted", this.muted ? "1" : "0");
+    } catch (_) {}
     if (!this.muted) this.playTap();
     return this.muted;
   }
