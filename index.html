@@ -196,12 +196,14 @@
         `;
         list.appendChild(soon);
 
-        // Mount Affiliate Mini-Banner
+        // Mount Affiliate Mini-Banner (auto-shuffles without immediate repeats when 2+ items exist)
         if (window.CuteAffiliate) {
           window.CuteAffiliate.mount("hubAffiliateSlot", {
             assetPrefix: "",
             placement: "hub",
             heading: "🛍️ พิกัดของน่ารักสำหรับคนรักสัตว์",
+            random: true,
+            limit: 1,
           });
         }
       })();

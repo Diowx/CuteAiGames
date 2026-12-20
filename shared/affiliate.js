@@ -67,12 +67,32 @@ window.CuteAffiliate = (function () {
     const placement = opts.placement || "unknown";
     const heading = opts.heading || "🛍️ มุมพิกัดของน่ารักคัดมาแล้ว";
 
-    let list = CONFIG.items;
+    let list = CONFIG.items.slice();
     if (Array.isArray(opts.itemIds) && opts.itemIds.length) {
       list = opts.itemIds
         .map((id) => CONFIG.items.find((it) => it.id === id))
         .filter(Boolean);
     }
+
+    // Optional smart random rotation (avoids repeating the exact last shown item when 2+ items exist)
+    if (opts.random && list.length > 1) {
+      let lastId = null;
+      try {
+        lastId = sessionStorage.getItem("cuteai_last_aff_" + placement);
+      } catch (_) {}
+      // Fisher-Yates shuffle
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      if (lastId && list[0].id === lastId) {
+        list.push(list.shift());
+      }
+      try {
+        sessionStorage.setItem("cuteai_last_aff_" + placement, list[0].id);
+      } catch (_) {}
+    }
+
     if (opts.limit) {
       list = list.slice(0, opts.limit);
     }
