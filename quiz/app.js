@@ -457,6 +457,21 @@
   initHomeStrip();
   bindEvents();
 
+  if (window.CuteAffiliate) {
+    window.CuteAffiliate.mount("quizHomeAffiliateSlot", {
+      assetPrefix: "../",
+      placement: "quiz_home",
+      heading: "🛍️ พิกัดของน่ารักสำหรับคนรักสัตว์",
+      limit: 1,
+    });
+    window.CuteAffiliate.mount("quizResultAffiliateSlot", {
+      assetPrefix: "../",
+      placement: "quiz_result",
+      heading: "🛍️ พิกัดของน่ารักแนะนำสำหรับคุณ",
+      limit: 1,
+    });
+  }
+
   const urlMode = new URLSearchParams(window.location.search).get("mode");
   if (urlMode === "personality" || urlMode === "trivia") {
     startQuiz(urlMode);

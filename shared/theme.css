@@ -617,3 +617,191 @@ body {
   pointer-events: none;
   z-index: 40;
 }
+
+/* Affiliate Mini-Banner (Cute Pastel Native Card) */
+.aff-section {
+  margin-top: 18px;
+}
+
+.aff-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-bottom: 8px;
+}
+
+.aff-section-title {
+  font-family: "Kanit", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.aff-disclosure {
+  font-family: "Kanit", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.78);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.aff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aff-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
+  border: 2.5px solid #ffffff;
+  border-radius: 22px;
+  padding: 11px;
+  box-shadow: 0 10px 26px rgba(109, 72, 46, 0.1);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.aff-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(238, 77, 45, 0.14);
+}
+
+.aff-card:active {
+  transform: scale(0.98);
+}
+
+.aff-thumb-wrap {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid #ffedd5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.aff-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.aff-discount {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: #ee4d2d;
+  color: #ffffff;
+  font-family: "Kanit", sans-serif;
+  font-weight: 700;
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  line-height: 1.3;
+}
+
+.aff-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.aff-top-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.aff-badge {
+  font-family: "Kanit", sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #ffedd5;
+  color: #c2410c;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.aff-rating {
+  font-family: "Kanit", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #b45309;
+}
+
+.aff-title {
+  margin: 0 0 2px;
+  font-family: "Kanit", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.aff-sub {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aff-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.aff-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+
+.aff-price {
+  font-family: "Kanit", sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: #ee4d2d;
+  white-space: nowrap;
+}
+
+.aff-orig {
+  font-family: "Kanit", sans-serif;
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.aff-cta {
+  font-family: "Kanit", sans-serif;
+  font-weight: 700;
+  font-size: 11.5px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ee4d2d 0%, #ff7337 100%);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(238, 77, 45, 0.26);
+}

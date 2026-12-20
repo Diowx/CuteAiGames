@@ -101,6 +101,9 @@
         <div id="hubGameList" class="hub-game-list"></div>
       </section>
 
+      <!-- Affiliate Mini-Banner Slot -->
+      <section id="hubAffiliateSlot" aria-label="พิกัดของน่ารักแนะนำ"></section>
+
       <footer class="home-footer">
         สร้างด้วยความอบอุ่นสำหรับแฟนเพจ
         <a
@@ -120,6 +123,7 @@
     <script src="shared/analytics.js"></script>
     <script src="shared/sound.js"></script>
     <script src="shared/games-catalog.js"></script>
+    <script src="shared/affiliate.js"></script>
     <script>
       (function () {
         const HUB = window.CUTE_AI_HUB;
@@ -191,6 +195,15 @@
           <p class="coming-soon-desc">ติดตามอัปเดตเกมใจฟูใหม่ๆ ได้ที่เพจ Facebook <strong>Cute Ai Story</strong> นะครับ 🐾</p>
         `;
         list.appendChild(soon);
+
+        // Mount Affiliate Mini-Banner
+        if (window.CuteAffiliate) {
+          window.CuteAffiliate.mount("hubAffiliateSlot", {
+            assetPrefix: "",
+            placement: "hub",
+            heading: "🛍️ พิกัดของน่ารักสำหรับคนรักสัตว์",
+          });
+        }
       })();
     </script>
   </body>
