@@ -43,6 +43,17 @@
     />
     <link rel="stylesheet" href="../shared/theme.css" />
     <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Analytics 4 (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y1JCP7LPJC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-Y1JCP7LPJC");
+    </script>
   </head>
   <body>
     <div class="bg-dots"></div>
@@ -197,6 +208,7 @@
 
     <div id="toast" class="toast"></div>
 
+    <script src="../shared/analytics.js"></script>
     <script src="../shared/sound.js"></script>
     <script src="data.js"></script>
     <script src="card.js"></script>

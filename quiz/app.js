@@ -4,6 +4,9 @@
   const DATA = window.CUTE_AI_DATA;
   const SOUND = window.cuteSound;
   const CARD = window.CuteCardGenerator;
+  const track = (name, params) => {
+    if (typeof window.cuteTrack === "function") window.cuteTrack(name, params);
+  };
 
   const state = {
     mode: null, // "personality" | "trivia"
@@ -100,6 +103,7 @@
   // Start Mode A or Mode B
   function startQuiz(mode) {
     SOUND.playTap();
+    track("quiz_start", { game: "quiz", mode: mode });
     state.mode = mode;
     state.index = 0;
     state.scores = {};
@@ -218,6 +222,12 @@
 
     SOUND.playFanfare();
     launchConfetti();
+    track("quiz_complete", {
+      game: "quiz",
+      mode: "personality",
+      result_character: winner.id,
+      result_name: winner.name,
+    });
 
     const kicker = $("resultKicker");
     kicker.textContent = "✨ สัตว์โลกประจำตัวของคุณใน Cute Ai Story คือ...";
@@ -280,6 +290,13 @@
 
     SOUND.playFanfare();
     launchConfetti();
+    track("quiz_complete", {
+      game: "quiz",
+      mode: "trivia",
+      score: score,
+      total: total,
+      rank_title: rank.title,
+    });
 
     const kicker = $("resultKicker");
     kicker.textContent = "🏆 สรุปคะแนนเกร็ดความรู้สัตว์โลกใจฟู";
@@ -334,6 +351,7 @@
   async function handleSaveCard() {
     if (!state.lastResultPayload) return;
     SOUND.playTap();
+    track("quiz_save_card", { game: "quiz", mode: state.mode });
     const btn = $("btnSaveCard");
     const orig = btn.textContent;
     btn.textContent = "⏳ กำลังสร้างการ์ดสวยๆ...";
@@ -365,6 +383,7 @@
 
   async function handleCopyComment() {
     SOUND.playTap();
+    track("quiz_copy_comment", { game: "quiz", mode: state.mode });
     const text = state.lastShareText;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -414,9 +433,14 @@
     $("btnSaveCard").addEventListener("click", handleSaveCard);
     $("btnCopyComment").addEventListener("click", handleCopyComment);
 
-    $("btnReplay").addEventListener("click", () => startQuiz(state.mode || "personality"));
+    $("btnReplay").addEventListener("click", () => {
+      track("quiz_replay", { game: "quiz", mode: state.mode || "personality" });
+      startQuiz(state.mode || "personality");
+    });
     $("btnSwitchMode").addEventListener("click", () => {
-      startQuiz(state.mode === "personality" ? "trivia" : "personality");
+      const nextMode = state.mode === "personality" ? "trivia" : "personality";
+      track("quiz_switch_mode", { game: "quiz", to_mode: nextMode });
+      startQuiz(nextMode);
     });
 
     $("btnCloseModal").addEventListener("click", () => {
