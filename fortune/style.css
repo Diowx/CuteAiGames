@@ -1,0 +1,602 @@
+/* Cute Ai Story — Daily Fortune Tarot Game Styles (extends ../shared/theme.css) */
+
+/* Date & Collection Pills inside Hero */
+.fortune-date-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f5f3ff;
+  color: #6d28d9;
+  font-family: "Kanit", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #ddd6fe;
+  margin-bottom: 12px;
+}
+
+.name-input-wrap {
+  position: relative;
+  margin: 0 auto 2px;
+  max-width: 320px;
+}
+
+.name-input {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 16px;
+  border: 2px solid #e9d5ff;
+  background: #faf5ff;
+  font-family: "Mali", "Kanit", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  outline: none;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.name-input::placeholder {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.name-input:focus {
+  border-color: #8b5cf6;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.14);
+}
+
+/* Tarot Deck Stage */
+.deck-stage {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-xl);
+  padding: 18px 14px 18px;
+  box-shadow: var(--shadow-card);
+  border: 3px solid #ffffff;
+  text-align: center;
+}
+
+.deck-prompt {
+  margin: 0 0 14px;
+  font-family: "Kanit", sans-serif;
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.tarot-deck {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+  margin-bottom: 16px;
+  perspective: 900px;
+}
+
+.tarot-slot {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  background: transparent;
+  perspective: 900px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  animation: cardFloat 3.4s ease-in-out infinite;
+}
+
+.tarot-slot:nth-child(2) {
+  animation-delay: 0.45s;
+}
+
+.tarot-slot:nth-child(3) {
+  animation-delay: 0.9s;
+}
+
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.tarot-slot:hover:not(:disabled) {
+  transform: translateY(-8px) scale(1.03);
+}
+
+.tarot-slot:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.tarot-slot.shuffling {
+  animation: cardShuffle 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes cardShuffle {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-10px) rotate(-6deg) scale(0.95);
+  }
+  65% {
+    transform: translateY(4px) rotate(6deg) scale(1.03);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+.tarot-slot.faded {
+  opacity: 0.22;
+  transform: scale(0.92);
+  animation: none;
+}
+
+.tarot-slot.chosen {
+  z-index: 5;
+  animation: none;
+  transform: translateY(-10px) scale(1.06);
+}
+
+.tarot-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarot-slot.flipped .tarot-inner {
+  transform: rotateY(180deg);
+}
+
+.tarot-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.2);
+}
+
+/* Ornate Card Back */
+.tarot-back {
+  background: linear-gradient(155deg, #7c3aed 0%, #9333ea 45%, #ec4899 100%);
+  border: 3px solid #fde68a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+}
+
+.tarot-back::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(254, 243, 199, 0.65);
+  pointer-events: none;
+}
+
+.tarot-back::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+  animation: cardShimmer 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.tarot-slot:nth-child(2) .tarot-back::after {
+  animation-delay: 0.7s;
+}
+
+.tarot-slot:nth-child(3) .tarot-back::after {
+  animation-delay: 1.4s;
+}
+
+@keyframes cardShimmer {
+  0%,
+  55% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.tarot-emblem {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(254, 243, 199, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.tarot-label {
+  font-family: "Kanit", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #fef3c7;
+  letter-spacing: 0.3px;
+}
+
+.tarot-sub {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 2px;
+}
+
+/* Revealed Mini Front during 3D Flip */
+.tarot-front {
+  transform: rotateY(180deg);
+  background: linear-gradient(155deg, #fffbeb 0%, #fef3c7 100%);
+  border: 3px solid #f59e0b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+}
+
+.tarot-front-emoji {
+  font-size: 36px;
+}
+
+.tarot-front-text {
+  font-family: "Kanit", sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  color: #b45309;
+}
+
+/* Deck Controls */
+.deck-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.deck-controls .btn {
+  padding: 11px 12px;
+  font-size: 14px;
+  border-radius: 16px;
+}
+
+/* Result Fortune Card */
+.fortune-result-card {
+  background: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: 20px 18px 22px;
+  box-shadow: var(--shadow-card);
+  border: 3px solid #ffffff;
+  text-align: center;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.fortune-result-card.is-ssr {
+  background: linear-gradient(180deg, #fffdf5 0%, #fffbeb 100%);
+  border: 3.5px solid #f59e0b;
+  box-shadow: 0 18px 46px rgba(245, 158, 11, 0.28);
+}
+
+.rarity-pill {
+  display: inline-block;
+  font-family: "Kanit", sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #ffffff;
+  padding: 5px 16px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.result-for-line {
+  font-family: "Kanit", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.fortune-portrait-wrap {
+  position: relative;
+  width: 204px;
+  height: 204px;
+  margin: 0 auto 14px;
+  border-radius: 28px;
+  padding: 7px;
+  background: #ffffff;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.13);
+}
+
+.fortune-result-card.is-ssr .fortune-portrait-wrap {
+  background: linear-gradient(135deg, #fcd34d, #f59e0b);
+  box-shadow: 0 14px 32px rgba(245, 158, 11, 0.36);
+}
+
+.fortune-portrait-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 22px;
+  display: block;
+}
+
+.card-no-badge {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  background: #1e293b;
+  color: #ffffff;
+  font-family: "Kanit", sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+.fortune-title {
+  margin: 0 0 6px;
+  font-family: "Kanit", sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.fortune-char-tag {
+  display: inline-block;
+  font-family: "Kanit", sans-serif;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  background: #f1f5f9;
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.fortune-headline {
+  display: inline-block;
+  font-family: "Kanit", sans-serif;
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  line-height: 1.38;
+  text-wrap: balance;
+}
+
+/* 3 Lucky Star Meters */
+.meters-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.meter-box {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 8px 6px;
+}
+
+.meter-label {
+  font-family: "Kanit", sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+
+.meter-stars {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #f59e0b;
+}
+
+.fortune-msg {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+/* Lucky Boosters Grid */
+.boosters-box {
+  border-radius: 18px;
+  padding: 12px;
+  text-align: left;
+}
+
+.boosters-top {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.booster-pill {
+  background: #ffffff;
+  border-radius: 13px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "Kanit", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(0, 0, 0, 0.12);
+}
+
+.healing-tip-box {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 13px;
+  padding: 9px 11px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.healing-tip-box strong {
+  display: block;
+  font-family: "Kanit", sans-serif;
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+
+.collection-nudge {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Kanit", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6d28d9;
+  background: #f5f3ff;
+  padding: 5px 13px;
+  border-radius: 999px;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comment-nudge {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin: 2px 0 4px;
+}
+
+/* Collection Album Modal */
+.album-box {
+  max-width: 440px;
+  max-height: 84dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  overflow-y: auto;
+  padding: 4px 2px 12px;
+  margin-bottom: 10px;
+}
+
+.album-item {
+  border-radius: 16px;
+  padding: 8px 6px;
+  text-align: center;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+  font-family: inherit;
+}
+
+.album-item:active {
+  transform: scale(0.96);
+}
+
+.album-item.unlocked {
+  background: #ffffff;
+  border-color: #ddd6fe;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.album-item.unlocked.ssr {
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+
+.album-item.locked {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.album-thumb {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 5px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.album-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.album-tag {
+  display: inline-block;
+  font-family: "Kanit", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.album-name {
+  font-family: "Kanit", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

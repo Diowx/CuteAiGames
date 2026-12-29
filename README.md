@@ -5,6 +5,7 @@
 ## ลิงก์เข้าเล่น (Live URLs)
 - 🌐 **หน้าศูนย์รวมเกมทั้งหมด (Hub):** https://diowx.github.io/CuteAiGames/
 - 🐾 **เกมที่ 1 — Quiz สัตว์โลกใจฟู (2 โหมด):** https://diowx.github.io/CuteAiGames/quiz/
+- 🔮 **เกมที่ 2 — เปิดการ์ดดวงใจฟูรายวัน (18 แบบ + ลุ้น SSR ทอง):** https://diowx.github.io/CuteAiGames/fortune/
 
 ## โครงสร้างโปรเจค
 ```text

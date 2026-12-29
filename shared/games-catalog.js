@@ -16,10 +16,22 @@ window.CUTE_AI_HUB = {
   ],
   games: [
     {
+      id: "fortune",
+      href: "fortune/",
+      icon: "🔮",
+      badge: "🆕 มาใหม่! • เกมที่ 2",
+      badgeColor: "#7c5cff",
+      theme: "theme-cool",
+      title: "เปิดการ์ดดวงใจฟูรายวัน",
+      desc: "ตั้งจิตอธิษฐานแล้วแตะเลือกการ์ด 1 ใบ ลุ้นการ์ด SSR แรร์ทอง ครบ 18 แบบ พร้อมสีนำโชค เลขนำโชค และใส่ชื่อลงการ์ดได้!",
+      pills: ["👑 ลุ้น SSR แรร์ทอง", "📖 สะสม 18 ใบ", "📸 เซฟการ์ด PNG"],
+      cta: "แตะเปิดการ์ดดวงใจฟู ➜",
+    },
+    {
       id: "quiz",
       href: "quiz/",
       icon: "🐾",
-      badge: "🔥 เกมที่ 1 • เปิดเล่นแล้ว!",
+      badge: "🔥 เกมที่ 1 • ยอดฮิต",
       badgeColor: "#ff7a59",
       theme: "theme-warm",
       title: "Quiz สัตว์โลกใจฟู",

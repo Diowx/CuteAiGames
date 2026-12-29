@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>เปิดการ์ดดวงใจฟูรายวัน — Cute Ai Story</title>
+    <meta
+      name="description"
+      content="เล่นฟรี! แตะเลือกการ์ดดวงใจฟูและพลังบวกรายวันจาก Cute Ai Story ลุ้นการ์ด SSR แรร์ทอง พร้อมสีนำโชค เลขนำโชค และเซฟการ์ด PNG อวดเพื่อนในคอมเมนต์!"
+    />
+    <meta name="theme-color" content="#f5f3ff" />
+    <link rel="icon" type="image/png" href="../assets/logo.png" />
+    <link rel="apple-touch-icon" href="../assets/logo.png" />
+
+    <!-- Open Graph / Facebook Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="th_TH" />
+    <meta property="og:site_name" content="Cute Ai Story" />
+    <meta property="og:title" content="เปิดการ์ดดวงใจฟูรายวัน — รับพลังบวก & ลุ้นการ์ด SSR ทอง! 🔮✨" />
+    <meta
+      property="og:description"
+      content="ตั้งจิตอธิษฐานแล้วแตะเลือกการ์ด 1 ใบ! รับคำทำนายใจฟู สีนำโชค เลขนำโชค ใส่ชื่อเล่นลงการ์ดแล้วเซฟอวดเพื่อนในคอมเมนต์ได้ทันที!"
+    />
+    <meta property="og:url" content="https://diowx.github.io/CuteAiGames/fortune/" />
+    <meta property="og:image" content="https://diowx.github.io/CuteAiGames/assets/og-fortune.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / LINE Preview -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="เปิดการ์ดดวงใจฟูรายวัน — Cute Ai Story 🔮✨" />
+    <meta
+      name="twitter:description"
+      content="แตะเลือกการ์ดรับพลังบวกรายวัน & ลุ้นการ์ด SSR แรร์ทอง ครบ 18 แบบ พร้อมเซฟการ์ด PNG อวดเพื่อน!"
+    />
+    <meta name="twitter:image" content="https://diowx.github.io/CuteAiGames/assets/og-fortune.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Mali:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Analytics 4 (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y1JCP7LPJC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-Y1JCP7LPJC");
+    </script>
+  </head>
+  <body>
+    <div class="bg-dots"></div>
+    <canvas id="confettiCanvas"></canvas>
+
+    <main class="app-shell">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <a href="../" class="brand-pill" aria-label="กลับหน้าศูนย์รวมมินิเกม Cute Ai Story">
+          <img src="../assets/logo.png" alt="Cute Ai Story Logo" />
+          <span>Cute Ai Story</span>
+          <span class="brand-sub-tag">← รวมเกม</span>
+        </a>
+
+        <div class="top-actions">
+          <button
+            id="btnBackDraw"
+            type="button"
+            class="icon-btn"
+            title="กลับหน้าเลือกการ์ด"
+            style="visibility: hidden"
+          >
+            ↩️
+          </button>
+          <button id="btnSoundToggle" type="button" class="icon-btn" title="เปิด/ปิดเสียง">🔊</button>
+        </div>
+      </header>
+
+      <!-- SCREEN 1: CARD DRAW SANCTUARY -->
+      <section id="screenDraw" class="screen active">
+        <div class="hero-card">
+          <img class="hero-logo" src="../assets/logo.png" alt="Cute Ai Story" />
+          <div class="hero-kicker">🔮 เกมที่ 2 • พลังบวกรายวัน</div>
+          <h1 class="hero-title">เปิดการ์ดดวงใจฟูวันนี้ ✨</h1>
+          <div id="todayDatePill" class="fortune-date-pill">📅 วันนี้</div>
+          <p class="hero-sub">
+            ตั้งจิตอธิษฐานสั้นๆ แล้วเลือกการ์ด 1 ใบ ลุ้นรับ
+            <strong style="white-space: nowrap">การ์ด SSR แรร์ทอง</strong>
+            พร้อมคำอวยพรและเลขนำโชค!
+          </p>
+          <div class="name-input-wrap">
+            <input
+              id="playerNameInput"
+              type="text"
+              maxlength="24"
+              class="name-input"
+              placeholder="✨ ใส่ชื่อเล่นลงบนการ์ด (ไม่ใส่ก็ได้)"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="deck-stage">
+          <p class="deck-prompt">✨ แตะเลือกการ์ด 1 ใบที่ดึงดูดใจคุณที่สุด</p>
+          <div id="tarotDeck" class="tarot-deck">
+            <button type="button" class="tarot-slot" data-slot="0" aria-label="เลือกการ์ดใบที่ 1">
+              <div class="tarot-inner">
+                <div class="tarot-face tarot-back">
+                  <div class="tarot-emblem">🐾</div>
+                  <div class="tarot-label">ใบที่ 1</div>
+                  <div class="tarot-sub">แตะเปิด</div>
+                </div>
+                <div class="tarot-face tarot-front">
+                  <div class="tarot-front-emoji">✨</div>
+                  <div class="tarot-front-text">กำลังเปิด...</div>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="tarot-slot" data-slot="1" aria-label="เลือกการ์ดใบที่ 2">
+              <div class="tarot-inner">
+                <div class="tarot-face tarot-back">
+                  <div class="tarot-emblem">🌟</div>
+                  <div class="tarot-label">ใบที่ 2</div>
+                  <div class="tarot-sub">แตะเปิด</div>
+                </div>
+                <div class="tarot-face tarot-front">
+                  <div class="tarot-front-emoji">✨</div>
+                  <div class="tarot-front-text">กำลังเปิด...</div>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="tarot-slot" data-slot="2" aria-label="เลือกการ์ดใบที่ 3">
+              <div class="tarot-inner">
+                <div class="tarot-face tarot-back">
+                  <div class="tarot-emblem">💛</div>
+                  <div class="tarot-label">ใบที่ 3</div>
+                  <div class="tarot-sub">แตะเปิด</div>
+                </div>
+                <div class="tarot-face tarot-front">
+                  <div class="tarot-front-emoji">✨</div>
+                  <div class="tarot-front-text">กำลังเปิด...</div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="deck-controls">
+            <button id="btnShuffle" type="button" class="btn btn-soft">🔀 สับไพ่ใหม่</button>
+            <button id="btnOpenAlbumHome" type="button" class="btn btn-soft">📖 สมุดสะสม (0/18)</button>
+          </div>
+        </div>
+
+        <div id="fortuneHomeAffiliateSlot" aria-label="พิกัดของน่ารักแนะนำ"></div>
+
+        <footer class="home-footer">
+          สร้างด้วยความอบอุ่นสำหรับแฟนเพจ
+          <a
+            class="footer-link"
+            href="https://www.facebook.com/CuteAiStory/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cute Ai Story
+          </a>
+          💛
+        </footer>
+      </section>
+
+      <!-- SCREEN 2: FORTUNE CARD RESULT -->
+      <section id="screenResult" class="screen">
+        <div id="fortuneResultCard" class="fortune-result-card">
+          <div id="resRarityPill" class="rarity-pill">✨ SR โชคดีเป็นพิเศษ!</div>
+          <div id="resForLine" class="result-for-line"></div>
+
+          <div class="fortune-portrait-wrap">
+            <img id="resPortrait" src="" alt="Fortune Character" />
+            <div id="resCardNo" class="card-no-badge">No.01/18</div>
+          </div>
+
+          <h2 id="resTitle" class="fortune-title"></h2>
+          <div id="resCharTag" class="fortune-char-tag"></div>
+          <div><div id="resHeadline" class="fortune-headline"></div></div>
+
+          <div id="resMeters" class="meters-row"></div>
+          <p id="resMessage" class="fortune-msg"></p>
+
+          <div id="resBoosters" class="boosters-box">
+            <div class="boosters-top">
+              <div class="booster-pill">
+                <span id="resColorDot" class="color-dot"></span>
+                <span id="resColorText">สีนำโชค</span>
+              </div>
+              <div class="booster-pill" style="justify-content: center">
+                <span id="resNumberText">🍀 เลขนำโชค: 19</span>
+              </div>
+            </div>
+            <div class="healing-tip-box">
+              <strong id="resTipHeading">☕ กิจกรรมฮีลใจวันนี้</strong>
+              <span id="resTipText"></span>
+            </div>
+          </div>
+
+          <div id="resCollectionNudge" class="collection-nudge">📖 สะสมแล้ว 1 / 18 ใบ</div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btnSaveCard" type="button" class="btn btn-primary">📸 บันทึกการ์ดดวงใจฟู (PNG)</button>
+          <button id="btnCopyComment" type="button" class="btn btn-secondary">📋 คัดลอกคำทำนายไปแปะคอมเมนต์</button>
+          <p class="comment-nudge">
+            💡 เอาการ์ดนี้ไปแปะอวดในคอมเมนต์เพจ
+            <a
+              class="footer-link"
+              href="https://www.facebook.com/CuteAiStory/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Cute Ai Story
+            </a>
+            กันได้เลย!
+          </p>
+          <div class="btn-row">
+            <button id="btnDrawAgain" type="button" class="btn btn-soft">🔮 เปิดใบใหม่</button>
+            <button id="btnOpenAlbumRes" type="button" class="btn btn-soft">📖 สมุดสะสม</button>
+          </div>
+          <a href="../" class="btn btn-soft">🎮 กลับศูนย์รวมมินิเกม Cute Ai Story</a>
+        </div>
+
+        <div id="fortuneResultAffiliateSlot" aria-label="พิกัดของน่ารักแนะนำ"></div>
+      </section>
+    </main>
+
+    <!-- Card Save Preview Modal (Facebook & LINE In-App Browser Friendly!) -->
+    <div id="cardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="การ์ดดวงใจฟูของคุณ">
+      <div class="modal-box">
+        <h3 class="modal-title">🎉 การ์ดดวงใจฟูของคุณพร้อมแล้ว!</h3>
+        <p class="modal-tip">
+          บนมือถือ (หรือเปิดผ่านแอป Facebook) แค่ <strong>แตะค้างที่รูปด้านล่าง</strong> แล้วเลือก <strong>บันทึกรูปภาพ</strong> เพื่อนำไปแปะในคอมเมนต์หรือลง Story ได้เลยครับ!
+        </p>
+        <img id="modalPreviewImg" class="modal-preview-img" src="" alt="การ์ดดวงใจฟู Cute Ai Story" />
+        <button id="btnCloseModal" type="button" class="btn btn-soft">ปิดหน้าต่างนี้</button>
+      </div>
+    </div>
+
+    <!-- Collection Album Modal (18 Cards) -->
+    <div id="albumModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="สมุดสะสมการ์ดดวงใจฟู">
+      <div class="modal-box album-box">
+        <h3 id="albumModalTitle" class="modal-title">📖 สมุดสะสมการ์ดดวงใจฟู (0/18)</h3>
+        <p class="modal-tip">แตะที่การ์ดที่ปลดล็อกแล้วเพื่อเปิดดูคำทำนายและเซฟรูปได้ตลอดเวลา ✨</p>
+        <div id="albumGrid" class="album-grid"></div>
+        <button id="btnCloseAlbum" type="button" class="btn btn-soft">ปิดสมุดสะสม</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="../shared/analytics.js"></script>
+    <script src="../shared/sound.js"></script>
+    <script src="../shared/affiliate.js"></script>
+    <script src="data.js"></script>
+    <script src="card.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
