@@ -8,7 +8,7 @@
     if (typeof window.cuteTrack === "function") window.cuteTrack(name, params);
   };
 
-  const STORAGE_COLLECTION = "cuteai_fortune_unlocked_v1";
+  const STORAGE_COLLECTION = "cuteai_fortune_unlocked_v2";
   const STORAGE_NAME = "cuteai_fortune_name_v1";
 
   const state = {
