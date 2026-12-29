@@ -318,6 +318,11 @@
       });
 
       $("modalPreviewImg").src = dataUrl;
+      const dlBtn = $("btnModalDownload");
+      if (dlBtn) {
+        dlBtn.href = dataUrl;
+        dlBtn.download = `cute-ai-story-fortune-${state.currentCard.no}.png`;
+      }
       $("cardModal").classList.add("open");
 
       const a = document.createElement("a");
