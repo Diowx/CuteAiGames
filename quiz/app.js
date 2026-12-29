@@ -462,12 +462,14 @@
       assetPrefix: "../",
       placement: "quiz_home",
       heading: "🛍️ พิกัดของน่ารักสำหรับคนรักสัตว์",
+      itemIds: ["cat-backpack-15kg"],
       limit: 1,
     });
     window.CuteAffiliate.mount("quizResultAffiliateSlot", {
       assetPrefix: "../",
       placement: "quiz_result",
       heading: "🛍️ พิกัดของน่ารักแนะนำสำหรับคุณ",
+      itemIds: ["cat-backpack-15kg"],
       limit: 1,
     });
   }

@@ -451,20 +451,20 @@
       if (e.target === $("albumModal")) $("albumModal").classList.remove("open");
     });
 
-    // Mount shared Affiliate Mini-Banner (easy to assign dedicated itemIds for Game 2 later!)
+    // Mount dedicated Product #2 Affiliate Mini-Banner for Game 2
     if (window.CuteAffiliate) {
       window.CuteAffiliate.mount("fortuneHomeAffiliateSlot", {
         assetPrefix: "../",
         placement: "fortune_home",
-        heading: "🛍️ พิกัดของน่ารักสำหรับคนรักสัตว์",
-        random: true,
+        heading: "📚 พิกัดหนังสือสัตว์โลกน่ารัก (Shopee Mall)",
+        itemIds: ["cute-animals-book"],
         limit: 1,
       });
       window.CuteAffiliate.mount("fortuneResultAffiliateSlot", {
         assetPrefix: "../",
         placement: "fortune_result",
-        heading: "🛍️ พิกัดของน่ารักแนะนำสำหรับคุณ",
-        random: true,
+        heading: "📚 พิกัดหนังสือสัตว์โลกแนะนำสำหรับคุณ",
+        itemIds: ["cute-animals-book"],
         limit: 1,
       });
     }

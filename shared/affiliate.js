@@ -17,6 +17,18 @@ window.CuteAffiliate = (function () {
         url: "https://s.shopee.co.th/4LLhdQ1Oyh",
         cta: "ดูพิกัด Shopee ➜",
       },
+      {
+        id: "cute-animals-book",
+        badge: "📚 Shopee Mall • หนังสือใจฟู",
+        title: "หนังสือ จับคู่ สัตว์โลกน่ารักกับถิ่นที่อยู่",
+        subtitle: "Little Heart 2 ภาษา ไทย-อังกฤษ สัตว์น่ารักกว่า 120 ชนิด 🐾",
+        teaser: "🔥 เช็กราคาโปรวันนี้",
+        discount: "-50%",
+        rating: "⭐ 4.9 • ขายแล้ว 944+",
+        image: "assets/shop/cute-animals-book.jpg",
+        url: "https://s.shopee.co.th/7fcJw6mYLW",
+        cta: "ดูพิกัด Shopee ➜",
+      },
     ],
   };
 
